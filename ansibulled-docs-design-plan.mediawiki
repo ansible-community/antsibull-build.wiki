@@ -7,14 +7,14 @@ Possible inputs:
 Possible outputs:
 *Always rst files*
 * In a collection hierarchy:
-  * collections/community.general/FOOBAR_module.rst
-  @ Debatable: collections/community.general/index.rst
-  @ Debatable: collections/index.rst
+** collections/community.general/FOOBAR_module.rst
+** @ Debatable: collections/community.general/index.rst
+** @ Debatable: collections/index.rst
 * A single collection:
-  * FOOBAR_module.rst
-  @ Debatable: index.rst
+** FOOBAR_module.rst
+**@ Debatable: index.rst
 * A single file:
-  * FOOBAR_module.rst
+** FOOBAR_module.rst
 
 What are other tool's responsibilities:
 @ Debatable: construction of any index.rst files.
