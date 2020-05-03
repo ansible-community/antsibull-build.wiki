@@ -1,0 +1,30 @@
+Possible inputs:
+* deps file (when we're going to document a stable ansible release
+  list of collections without versions (when we're going to document devel)
+* Single collection (when we're going to document a third party collection)
+* path to collection or collection name (When we're going to document a third party collection
+  or test a collection [might not work with fragments?)
+* path to a single file (for testing) Should we warn on fragments?
+
+Possible outputs:
+*Always rst files*
+* In a collection hierarchy:
+  * collections/community.general/FOOBAR_module.rst
+  @ Debatable: collections/community.general/index.rst
+  @ Debatable: collections/index.rst
+* A single collection:
+  * FOOBAR_module.rst
+  @ Debatable: index.rst
+* A single file:
+  * FOOBAR_module.rst
+
+What are other tool's responsibilities:
+@ Debatable: construction of any index.rst files.
+* turning the rst into a website (website builder in ansible-base will do this for us.  Third
+  parties will use sphinx and link what we generate into an upper level index.rst)
+  that give an overview)
+* Generate a list of redirects.  This will need to parse routing.yml in ansible-base and
+  collections and generate apache redirect from the ansible-base name to whatever the newest
+  name is.  I'll write a different script for this
+* Determining the collections to be used (This is done by ansibulled when it builds
+  a collection)
