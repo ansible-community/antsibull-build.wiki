@@ -1,10 +1,34 @@
-Possible inputs:
+## Progress
+- [ ] Build docs for stable (First PR -- To ansibulled)
+    - [x] Parse the collections from a ansibulled deps file
+    - [ ] :hourglass: Download ansible-base that was used in the deps file
+    - [ ] :hourglass: Download collections at those versions
+    - [ ] Parse docs out of ansible-base plugins
+    - [ ] Parse docs out of collections
+    - [ ] Construct rst from parsed data
+    - [ ] Construct index.rst from the parsed data
+    - [ ] Output to the right directory structure
+    - [ ] Fix any ansibulled commands that were broken by these changes
+- [ ] Website documentation command in ansible/ansible repo
+    - [ ] ?
+- [ ] Build docs for devel (Possibly later PR)
+    - [ ] Parse the deps from an ansibulled .in file
+    - [ ] Download the latest versions of those collections
+    - [ ] Git clone the latest version of ansible-base
+- [ ] Build docs for a collection (Later PR)
+    - [ ] ?
+- [ ] Build docs for a single plugin (Later PR)
+    - [ ] ?
+- [ ] Write tests (Later PR)
+- [ ] Documentaation of ansibulled itself (Later PR)
+
+## Inputs
 * deps file (when we're going to document a stable ansible release list of collections without versions (when we're going to document devel)
 * Single collection (when we're going to document a third party collection)
 * path to collection or collection name (When we're going to document a third party collection or test a collection [might not work with fragments?)
 * path to a single file (for testing) Should we warn on fragments?
 
-Possible outputs:
+## Outputs
 *Always rst files*
 * In a collection hierarchy:
 ** collections/community.general/FOOBAR_module.rst
@@ -16,7 +40,7 @@ Possible outputs:
 * A single file:
 ** FOOBAR_module.rst
 
-What are other tool's responsibilities:
+## Responsibilities of other tools
 * @ Debatable: construction of collections/index.rst; this will be in ansibulled-docs for the proof of concept
 * turning the rst into a website (website builder in ansible-base will do this for us.  Third parties will use sphinx and link what we generate into an upper level index.rst) that give an overview)
 * Generate a list of redirects.  This will need to parse routing.yml in ansible-base and collections and generate apache redirect from the ansible-base name to whatever the newest name is.  I'll write a different script for this
