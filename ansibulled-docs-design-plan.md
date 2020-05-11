@@ -1,10 +1,10 @@
 ## Progress
 - [ ] Build docs for stable (First PR -- To ansibulled)
     - [x] Parse the collections from a ansibulled deps file
-    - [ ] :hourglass: Download ansible-base that was used in the deps file
-    - [ ] :hourglass: Download collections at those versions
-    - [ ] Parse docs out of ansible-base plugins
-    - [ ] Parse docs out of collections
+    - [x] Download ansible-base that was used in the deps file
+    - [x] Download collections at those versions
+    - [o] :hourglass: Parse docs out of ansible-base plugins
+    - [o] :hourglass: Parse docs out of collections
     - [ ] Construct rst from parsed data
     - [ ] Construct index.rst from the parsed data
     - [ ] Output to the right directory structure
