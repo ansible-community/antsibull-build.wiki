@@ -3,9 +3,9 @@
     - [x] Parse the collections from a ansibulled deps file
     - [x] Download ansible-base that was used in the deps file
     - [x] Download collections at those versions
-    - [o] :hourglass: Parse docs out of ansible-base plugins
-    - [o] :hourglass: Parse docs out of collections
-    - [ ] Construct rst from parsed data
+    - [x] Parse docs out of ansible-base plugins
+    - [x] Parse docs out of collections
+    - [ ] :hourglass: Construct rst from parsed data
     - [ ] Construct index.rst from the parsed data
     - [ ] Output to the right directory structure
     - [ ] Fix any ansibulled commands that were broken by these changes
