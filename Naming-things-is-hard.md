@@ -1,0 +1,30 @@
+ansibulled was a good pun but tab completion conflicts with `ansible-*`.  What can we rename to?
+
+## ansible-2.10: the release formerly known as acd:
+
+* ankh
+* prince -- https://pypi.org/project/prince/
+
+## Related to acd:
+
+* acd
+* acdc
+* acb    
+* ac-build
+* acbuild
+* aircond
+
+## Related to ansible:
+
+* able-baker
+* ablebaker
+* able  -- https://pypi.org/project/able/
+* auntsibyl
+
+## Related to ansible build (tool):     
+
+* antsybuild
+* abool
+* abbot
+* antsy -- https://pypi.org/project/antsy/
+* about -- https://pypi.org/project/about/
