@@ -1,9 +1,11 @@
 ansibulled was a good pun but tab completion conflicts with `ansible-*`.  What can we rename to?
 
-## ansible-2.10: the release formerly known as acd:
+## Related to ansible-2.10: the release formerly known as acd:
 
 * ankh
 * prince -- https://pypi.org/project/prince/
+* paisley -- https://pypi.org/project/paisley/
+* pasley-park
 
 ## Related to acd:
 
@@ -16,9 +18,9 @@ ansibulled was a good pun but tab completion conflicts with `ansible-*`.  What c
 
 ## Related to ansible:
 
+* able  -- https://pypi.org/project/able/
 * able-baker
 * ablebaker
-* able  -- https://pypi.org/project/able/
 
 ## Related to ansible build (tool):     
 
