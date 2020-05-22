@@ -19,7 +19,6 @@ ansibulled was a good pun but tab completion conflicts with `ansible-*`.  What c
 * able-baker
 * ablebaker
 * able  -- https://pypi.org/project/able/
-* auntsibyl
 
 ## Related to ansible build (tool):     
 
@@ -28,3 +27,4 @@ ansibulled was a good pun but tab completion conflicts with `ansible-*`.  What c
 * abbot
 * antsy -- https://pypi.org/project/antsy/
 * about -- https://pypi.org/project/about/
+* abt -- https://pypi.org/project/abt/
