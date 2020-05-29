@@ -24,6 +24,12 @@
 * Called by jenkins to build the website
 * Builds collections and ansible-base documentation
 
+1. User runs make docsite
+2. make docsite invokes build-ansible.py
+3. build-ansible.py runs antsibull-docs to extract rst from all of the files
+4. build-ansible.py invokes sphinx
+5. website is built.
+
 ### Called by developer to iterate over docs they are writing
 * Developer writes some new content
 * Invokes a make target to build that subset of docs
