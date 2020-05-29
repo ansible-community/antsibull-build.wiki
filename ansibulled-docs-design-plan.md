@@ -1,16 +1,8 @@
 ## Progress
-- [ ] Build docs for stable (First PR -- To ansibulled)
-    - [x] Parse the collections from a ansibulled deps file
-    - [x] Download ansible-base that was used in the deps file
-    - [x] Download collections at those versions
-    - [x] Parse docs out of ansible-base plugins
-    - [x] Parse docs out of collections
-    - [ ] :hourglass: Construct rst from parsed data
-    - [ ] Construct index.rst from the parsed data
-    - [ ] Output to the right directory structure
-    - [ ] Fix any ansibulled commands that were broken by these changes
 - [ ] Website documentation command in ansible/ansible repo
-    - [ ] ?
+    - [ ] 
+- [ ] ansible-test build-website test
+- [ ] Fix any ansibulled commands that were broken by these changes
 - [ ] Build docs for devel (Possibly later PR)
     - [ ] Parse the deps from an ansibulled .in file
     - [ ] Download the latest versions of those collections
@@ -21,6 +13,26 @@
     - [ ] ?
 - [ ] Write tests (Later PR)
 - [ ] Documentaation of ansibulled itself (Later PR)
+
+# Website builder
+* Lives in ansible/ansible
+* Plugin of hacking/build-ansible.py
+* normally called from make webdocs, and other make targets
+
+## Use cases
+### Build the website
+* Called by jenkins to build the website
+* Builds collections and ansible-base documentation
+
+### Called by developer to iterate over docs they are writing
+* Developer writes some new content
+* Invokes a make target to build that subset of docs
+
+### Called by ansible-test to test that the website is building correctly
+* in CI, ansible-test runs to build the pieces of the website that are in ansible-base
+* Use antsibull to extract the pieces from ansible-base plugins
+* use website build to put the rest together.
+
 
 ## Inputs
 * deps file (when we're going to document a stable ansible release list of collections without versions (when we're going to document devel)
