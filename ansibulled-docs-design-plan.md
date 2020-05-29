@@ -24,8 +24,8 @@
 * Called by jenkins to build the website
 * Builds collections and ansible-base documentation
 
-1. User runs make docsite
-2. make docsite invokes build-ansible.py
+1. User runs make webdocs
+2. make webdocs invokes build-ansible.py
 3. build-ansible.py runs antsibull-docs to extract rst from all of the files
 4. build-ansible.py invokes sphinx
 5. website is built.
@@ -33,6 +33,25 @@
 ### Called by developer to iterate over docs they are writing
 * Developer writes some new content
 * Invokes a make target to build that subset of docs
+
+#### Legacy
+1. User calls make webdocs MODULEARGS=ping
+5. subset of the website is built consisting of the module and the static site.
+
+1. User calls make webdocs
+2. the Makefile calls plugin_formatter on 
+#### New workflow
+1. User writes new static site content
+2. User calls make webstatic
+3. Make runs build-ansible.py website --static-site
+4. build-ansible.py builds just the staticsite
+
+1. User changes the documentation in three plugins
+2. User calls make webdocs MODULEARGS=foo,bar,baz
+3. Make runs build-ansible.py website --module foo --module bar --module baz
+4. build-ansible.py builds the rst for those
+5. build-ansible.py builds the website along with just those.
+
 
 ### Called by ansible-test to test that the website is building correctly
 * in CI, ansible-test runs to build the pieces of the website that are in ansible-base
