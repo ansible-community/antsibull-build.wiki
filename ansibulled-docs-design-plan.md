@@ -16,7 +16,7 @@
 
 # Website builder
 * Lives in ansible/ansible
-* Plugin of hacking/build-ansible.py
+* Plugin of hacking/build-ansible.py combined with Makefile targets and sphinx build script
 * normally called from make webdocs, and other make targets
 
 ## Use cases
