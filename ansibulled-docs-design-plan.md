@@ -20,10 +20,57 @@
 * normally called from make webdocs, and other make targets
 
 ## Use cases
-### Build the website
+### How things used to work
+1. CI calls make singlehtmldocs
+2. the Makefile calls build-ansible document-plugins on the plugins
+3. the Makefile calls build-ansible to generate the other rst
+4. the Makefile calls sphinx to build a single html page
+
+1. Jenkins calls make webdocs
+2. the Makefile calls build-ansible document-plugins on the plugins
+3. the Makefile calls build-ansible to generate the other rst
+4. the Makefile calls sphinx to build the html
+
+1. User calls make webdocs
+2. the Makefile calls build-ansible document-plugins on the plugins
+3. the Makefile calls build-ansible to generate the other rst
+4. the Makefile calls sphinx to build the html
+
+1. User calls make webdocs MODULEARGS='foo bar'
+2. Makefile calls build-ansible document-plugins limited to foo and bar of type module
+3. build-ansible generates rst for foo and bar
+4. Makefile calls build-ansible to generate other rst
+5. Makefile calls sphinx to generate the html for the rest of the site
+
+### Backwards compat
+
+Are all of the previous cases important to maintain?
+
+* User calls make webdocs
+* Makefile uses antsibull-docs to create the plugin rst
+* Makefile calls build-ansible to create the other rst
+* Makefile calls sphinx to create the html
+* docsite has been created
+
+* CI calls make singlehtmldocs
+* Makefile uses antsibull-docs to generate all of the plugin rst
+  * We don't want this anymore.  We only want to process ansible-docs
+* Makefile calls build-ansible to create the other rst
+* Makefile calls sphinx to create the html
+* docsite has been created
+
+* User calls make webdocs MODULEARGS='foo bar'
+* Makefile parses MODULEARGS
+* Makefile calls antsibull-docs on the specific files
+  * anstibull-docs needs the per-file mode of operation
+  * Would not work for collection modules if we do it via per-files
+* Need more support in antsibull-docs to handle just a few files
+
+### Build the whole website (jenkins)
 * Called by jenkins to build the website
 * Builds collections and ansible-base documentation
 
+### Build the whole website (user)
 1. User runs make webdocs
 2. make webdocs invokes build-ansible.py
 3. build-ansible.py runs antsibull-docs to extract rst from all of the files
@@ -34,12 +81,7 @@
 * Developer writes some new content
 * Invokes a make target to build that subset of docs
 
-#### Legacy
-1. User calls make webdocs MODULEARGS=ping
-5. subset of the website is built consisting of the module and the static site.
 
-1. User calls make webdocs
-2. the Makefile calls plugin_formatter on 
 #### New workflow
 1. User writes new static site content
 2. User calls make webstatic
