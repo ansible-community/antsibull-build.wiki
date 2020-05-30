@@ -56,9 +56,11 @@ Are all of the previous cases important to maintain verbatim?  Maybe they can be
 
 #### As a deployment of the website
 1. Jenkins calls make webdocs on a fresh checkout
-2. the Makefile calls antisbull-docs to create rst for the plugins
-3. the Makefile calls build-ansible to generate the other rst
-4. the Makefile calls sphinx to build the html
+2. Makefile parses the version that it is from the ansible-base releases file
+3. Makefile copies the deps file for the version of ansible-base
+4. the Makefile calls antisbull-docs to create rst for the plugins
+5. the Makefile calls build-ansible to generate the other rst
+6. the Makefile calls sphinx to build the html
 
 #### As a test case
 1. CI calls make singlehtmldocs on a fresh checkout
