@@ -1,6 +1,9 @@
 ## Progress
 - [ ] Website documentation command in ansible/ansible repo
-    - [ ] 
+    - [ ] Implement the backwards compat interface for full website deploy
+    - Need this for people to start testing and iterating on the "product"
+    - Will need other modes of operation for people to efficiently develop the website in the future
+    - Will need other modes of operation for testing of the website in CI
 - [ ] ansible-test build-website test
 - [ ] Fix any ansibulled commands that were broken by these changes
 - [ ] Build docs for devel (Possibly later PR)
